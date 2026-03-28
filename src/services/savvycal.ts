@@ -147,9 +147,9 @@ export async function getAvailableSlots(params: {
 
 export async function toggleSchedulingLink(
   slug: string,
-  active: boolean
+  active: boolean  // maps to state: active/disabled
 ): Promise<SchedulingLink> {
-  return request<SchedulingLink>(`/links/${slug}`, "PATCH", { active });
+  return request<SchedulingLink>(`/links/${slug}`, "PATCH", { state: active ? "active" : "disabled" });
 }
 
 // Current User

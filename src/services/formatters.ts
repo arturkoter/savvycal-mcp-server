@@ -62,19 +62,22 @@ export function formatEventMarkdown(event: SavvyCalEvent): string {
 }
 
 export function formatLinkMarkdown(link: SchedulingLink): string {
+  const statusEmoji = link.state === "active" ? "✅" : link.state === "pending" ? "⏳" : "⏸";
+  const url = `https://savvycal.com/me/${link.slug}`;
   const lines: string[] = [
     `### ${link.name} (\`${link.slug}\`)`,
-    `- **Status**: ${link.active ? "✅ Active" : "⏸ Inactive"}`,
-    `- **Duration**: ${formatDuration(link.duration)}`,
-    `- **URL**: ${link.url}`,
+    `- **Status**: ${statusEmoji} ${link.state.charAt(0).toUpperCase() + link.state.slice(1)}`,
+    `- **Default duration**: ${formatDuration(link.default_duration)}`,
+    `- **Available durations**: ${link.durations.map(formatDuration).join(", ")}`,
+    `- **URL**: ${url}`,
   ];
 
   if (link.description) {
     lines.push(`- **Description**: ${link.description}`);
   }
 
-  if (link.location) {
-    lines.push(`- **Location**: ${link.location}`);
+  if (link.scope) {
+    lines.push(`- **Scope**: ${link.scope.name}`);
   }
 
   return lines.join("\n");

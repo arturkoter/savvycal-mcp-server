@@ -52,15 +52,14 @@ export interface SchedulingLink {
   [key: string]: unknown;
   id: string;
   name: string;
+  private_name: string | null;
   slug: string;
-  url: string;
-  active: boolean;
-  duration: number;
+  state: "active" | "pending" | "disabled";
+  default_duration: number;
+  durations: number[];
   description: string | null;
-  location: string | null;
-  time_zone: string | null;
-  created_at: string;
-  updated_at: string;
+  increment: number;
+  scope: { id: string; name: string; slug: string } | null;
 }
 
 export interface TimeSlot {

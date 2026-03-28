@@ -1,0 +1,12 @@
+# Source files (dist/ is what users need)
+src/
+
+# Development files
+CLAUDE.md
+tsconfig.json
+.mcp.json
+*.log
+
+# Git
+.git/
+.gitignore

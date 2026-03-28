@@ -1,6 +1,6 @@
 {
   "name": "savvycal-mcp-server",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MCP server for SavvyCal — list events, check availability, manage scheduling links, and book meetings via Claude",
   "main": "dist/index.js",
   "bin": {
@@ -12,7 +12,13 @@
     "start": "node dist/index.js",
     "lint": "tsc --noEmit"
   },
-  "keywords": ["mcp", "savvycal", "scheduling", "calendar", "claude"],
+  "keywords": [
+    "mcp",
+    "savvycal",
+    "scheduling",
+    "calendar",
+    "claude"
+  ],
   "author": "",
   "license": "MIT",
   "dependencies": {
